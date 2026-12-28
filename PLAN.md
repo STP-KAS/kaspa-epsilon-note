@@ -10,6 +10,14 @@
 - **One small wording nit to check:** Line 5 of `README.md` (*"Intentions are good. The thought process is questionable."*) is our own Storm-style operator self-deprecation, but read cold right under the title it could be mistaken for a comment on upstream `kaspa-epsilon`. Consider clarifying that it refers to our own desk framing or keeping it strictly in `DISCLAIMER.md`.
 - **Where the real substance starts:** `follow 1` hit an ambient page with `p2sh=0`, so Epsilon's actual opening/verification behavior has not been exercised yet. Upstream `README.md` defines a concrete **First Milestone** (*continuous observer vs. late-joining observer on the same RPC feed and resource budget, reporting older-output recovery separately from newly created outputs*), which our two synced TN14 nodes plus our closed pruning devnet can test cleanly.
 
+## Origin & relevance to our prior `tn-master` work
+
+- **Did our recent tests trigger Epsilon? No.** Upstream `michaelsutton/kaspa-epsilon/README.md` explicitly traces the concept and name to Michael Sutton's 5 Oct 2026 covenant-categories thread and Bit Cat's (`@maxibitcat`) 7 Oct 2026 `L1 + epsilon` data-availability framing. Neither `STP-KAS/kaspa-master-file` nor `STP-KAS/tn-master` mentioned Epsilon before 28 Dec 2026. We should not claim any causal link.
+- **Where our `tn-master` evidence directly connects (relevance):**
+  1. **Pruning-window boundary (20–21 Dec 2026):** `docs/2026-12-21-kaspa-sequencing-study.md` (`FINDINGS.md` item 207) measured `135,193 s` (~37.5 h) between tip and pruning point against the `108,000 s` (30 h) constant on public TN10, documenting that a default node cannot read back revealing transactions past the pruning point without a kept copy or history-keeping node.
+  2. **Live stateful P2SH covenants (20–21 Dec 2026):** `Findings 225` and `252–254` ran six covenant families (`AmmPool`, `SealEscrow`, `TicTacToe`, `AgencKas`, `vault.sil`, `ArgentTicket`) under heavy TN10 `v2.3.0` load — the exact class of live P2SH scripts Epsilon targets.
+  3. **Post-pruning QuHash IBD parity (28 Dec 2026):** `history-of-runs/2026-12-28-tn14-closed-devnet-ibd-pruning.md` verified exact `utxoCommitment` parity on a fresh from-scratch IBD after six covenant-binding spends (`DAA 7,655`, pruning-point blue score `6,480`), illustrating the exact split Epsilon addresses: consensus proves the lock is live, while the script bytes live outside the commitment.
+
 ## Proposed step plan (target-oriented, Rule 26)
 
 ### Phase 0 — Doc polish
