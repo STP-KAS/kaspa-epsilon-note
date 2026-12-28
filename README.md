@@ -44,7 +44,7 @@ The next useful check is a page, or a known output, that actually contains a P2S
 
 ## Prior work in `tn-master` and `kaspa-master-file` (so Grok Build does not start from zero)
 
-- **Attribution:** We do not claim the name or concept of Kaspa Epsilon, nor any causal link from our repos. Upstream `michaelsutton/kaspa-epsilon/README.md` traces the idea and `L1 + epsilon` framing to Michael Sutton's 5 Oct 2026 thread and Bit Cat's (`@maxibitcat`) 7 Oct 2026 reply.
+- **Attribution:** Kaspa Epsilon and the `L1 + epsilon` framing are upstream work traced in `michaelsutton/kaspa-epsilon/README.md` to Michael Sutton (5 Oct 2026) and Bit Cat (`@maxibitcat`, 7 Oct 2026). The pointers below are strictly our own prior measurements and references so Grok Build does not start from zero.
 - **Where our existing work since September 2026 overlaps and can be reused directly (see also [`PLAN.md`](PLAN.md)):**
   1. **`STP-KAS/tn-master` — Pruning-window boundary (20–21 Dec 2026):** `docs/2026-12-21-kaspa-sequencing-study.md` and `FINDINGS.md` item `207` measured `135,193 s` (~37.5 h) between tip and pruning point against the `108,000 s` (30 h) constant on public TN10, documenting the exact history cutoff where a default node loses pre-pruning revealing transactions.
   2. **`STP-KAS/tn-master` — Reusable live P2SH covenant fixtures (20–21 Dec 2026):** `FINDINGS.md` items `225` and `252–254` ran six stateful P2SH covenant families (`AmmPool`, `SealEscrow`, `TicTacToe`, `AgencKas`, `vault.sil`, `ArgentTicket`) under TN10 `v2.3.0` load — check those templates first when building Phase 1–2 witness-reuse and successor-replay fixtures on TN14.
