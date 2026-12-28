@@ -41,3 +41,13 @@ The resume cursor from that page is a block hash. It is not copied here.
 - Anything about mainnet.
 
 The next useful check is a page, or a known output, that actually contains a P2SH redeem script, with the hash checked against the live lock. That was not this pass.
+
+## Prior work in `tn-master` and `kaspa-master-file` (so Grok Build does not start from zero)
+
+- **Attribution:** We do not claim the name or concept of Kaspa Epsilon, nor any causal link from our repos. Upstream `michaelsutton/kaspa-epsilon/README.md` traces the idea and `L1 + epsilon` framing to Michael Sutton's 5 Oct 2026 thread and Bit Cat's (`@maxibitcat`) 7 Oct 2026 reply.
+- **Where our existing work since September 2026 overlaps and can be reused directly (see also [`PLAN.md`](PLAN.md)):**
+  1. **`STP-KAS/tn-master` — Pruning-window boundary (20–21 Dec 2026):** `docs/2026-12-21-kaspa-sequencing-study.md` and `FINDINGS.md` item `207` measured `135,193 s` (~37.5 h) between tip and pruning point against the `108,000 s` (30 h) constant on public TN10, documenting the exact history cutoff where a default node loses pre-pruning revealing transactions.
+  2. **`STP-KAS/tn-master` — Reusable live P2SH covenant fixtures (20–21 Dec 2026):** `FINDINGS.md` items `225` and `252–254` ran six stateful P2SH covenant families (`AmmPool`, `SealEscrow`, `TicTacToe`, `AgencKas`, `vault.sil`, `ArgentTicket`) under TN10 `v2.3.0` load — check those templates first when building Phase 1–2 witness-reuse and successor-replay fixtures on TN14.
+  3. **`STP-KAS/tn-master` — Shortened-pruning closed devnet profile (28 Dec 2026):** `history-of-runs/2026-12-28-tn14-closed-devnet-ibd-pruning.md` verified exact `utxoCommitment` parity on a fresh from-scratch IBD after six covenant-binding spends (`DAA 7,655`, pruning-point blue score `6,480`). Reuse this devnet profile directly for post-pruning recovery tests.
+  4. **`STP-KAS/tn-master` — 28 Dec TN14 baselines:** `history-of-runs/2026-12-28-tn14-epsilon-foundations.md` and `history-of-runs/2026-12-28-pr1233-kaspa-master-study-and-tn14-test.md` capture the current `v2.3.0-tn14.1` covenant/opcode environment.
+  5. **`STP-KAS/kaspa-master-file` — Sourced consensus, pruning, and P2SH/covenant spec context (Sep–Dec 2026):** Before re-verifying background specs, check `README.md` (the **Consensus papers** row for exact `pruning_depth` / `108,000 s` / `1,080,000`-block constants from KIP-14 and `rusty-kaspa`, plus the **KIPs / KCC / P2SH** rows including `kips#48` P2SH redeem-script mechanics) and `VPROG-TICTACTOE.md`.
