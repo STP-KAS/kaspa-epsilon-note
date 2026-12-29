@@ -54,6 +54,10 @@ The same public node, still not restarted. From 15:23:36 to 15:25:14 the isolate
 
 On each round alone, a ranked index matched the stock index. A 1,024-byte budget still stored 12 one-row scripts once the round was wider than x2, because a leftover sibling and a successor each cover one row. Put the 256-set round and the 512-output fan in one index and the difference shows: stock knew 0 of 767 shared rows, ranked knew the 511 fan rows and dropped one successor to make room. Detail: [runs/2026-12-29-tn14-twofold.md](runs/2026-12-29-tn14-twofold.md). The method is [code/2026-12-29-coverage-rank.md](code/2026-12-29-coverage-rank.md).
 
+## 29 December 2026, selected path
+
+The same public node, still not restarted. From 16:10:11 to 16:10:22 a headers-only selected-path sample started at the sink, then took two more samples 5 seconds apart. Added hashes were 0, then 26, then 31. Removed hashes were 0. Accepted transaction ids were not requested. Mempool was 0 before and after. This was not a `follow`, not an `audit`, and not the six twofold windows. Detail: [runs/2026-12-29-tn14-selected-path.md](runs/2026-12-29-tn14-selected-path.md).
+
 ## 29 December 2026, stock audit
 
 The same public node, still not restarted. From 15:51:41 to 15:52:11, stock `audit 1` ran from the pre-lock sink of each twofold round. Every command exited 0. No transaction was submitted. Each page added about 1,290 blocks and mixed other inputs into the counter. P2SH inputs on those pages were 793, 788, 757, 628, 119, and 117. The last page still has 117 P2SH inputs; the 512-output fan spent one. A larger fan was not broadcast, and the worker was not topped up. Detail: [runs/2026-12-29-tn14-stock-audit.md](runs/2026-12-29-tn14-stock-audit.md).
