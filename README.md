@@ -48,6 +48,12 @@ The same public node, still not restarted, still with nothing submitted. A read-
 
 An offline cache ladder, not a node and not a rate, is in [datasets/2026-12-29-library-shapes.md](datasets/2026-12-29-library-shapes.md). One shared 147-byte script stayed at 211 charged bytes through 65,536 rows. Distinct scripts grew the charge with the row count. The library integration tests were 27 passed, 0 failed.
 
+## 29 December 2026, twofold
+
+The same public node, still not restarted. From 15:23:36 to 15:25:14 the isolated worker broadcast the three cases at 2, 16, 64, and 256 sets, then one script across 128 outputs and across 512. One further 700 tKAS top-up, not from the mining address, paid for the wide rounds. Every completed round had 0 rejects. The node stayed synced.
+
+On each round alone, a ranked index matched the stock index. A 1,024-byte budget still stored 12 one-row scripts once the round was wider than x2, because a leftover sibling and a successor each cover one row. Put the 256-set round and the 512-output fan in one index and the difference shows: stock knew 0 of 767 shared rows, ranked knew the 511 fan rows and dropped one successor to make room. Detail: [runs/2026-12-29-tn14-twofold.md](runs/2026-12-29-tn14-twofold.md). The method is [code/2026-12-29-coverage-rank.md](code/2026-12-29-coverage-rank.md).
+
 ## 29 December 2026, live rounds
 
 The same public node, still not restarted. An isolated worker then broadcast the three cases, repeated, and two shared-lock fans. From 13:25:59 to 13:35:52: one set, then 8, 32, and 128, then one script across 64 outputs and across 256. Every completed round had 0 lock rejects and 0 spend rejects. The node stayed synced. Mempool was 0 at the end of each completed round. The heavy locks touched a mempool reading of 114 on the way.

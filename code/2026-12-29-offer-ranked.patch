@@ -1,0 +1,99 @@
+diff --git a/src/live/mod.rs b/src/live/mod.rs
+index 4278b63..dcb9b3b 100644
+--- a/src/live/mod.rs
++++ b/src/live/mod.rs
+@@ -312,4 +312,94 @@ impl LiveIndex {
+         self.charged += cost;
+         Stored
+     }
++
++    /// Same checks as [`offer`]. When the budget cannot hold the candidate,
++    /// spend grace records first, then replace stored openings that cover
++    /// fewer live rows than the candidate. An opening with the same or a
++    /// wider row count stays. [`offer`] is unchanged and still keeps the
++    /// first live answer that fit.
++    pub fn offer_ranked(&mut self, bytes: &[u8]) -> Admission {
++        use Admission::*;
++        let len = bytes.len();
++        if len > self.budget.max_script {
++            return TooLarge;
++        }
++        let key = pay_to_script_hash_script(bytes);
++        let Some(slot) = self.slots.get(&key).filter(|s| s.refs != 0) else {
++            return Unanchored;
++        };
++        if slot.opening.is_some() {
++            return Known;
++        }
++        let cost = RECORD_CHARGE + len;
++        if cost > self.budget.bytes {
++            return Full;
++        }
++        let candidate_refs = slot.refs;
++        if cost <= self.budget.bytes - self.charged {
++            self.install(&key, bytes, cost);
++            return Stored;
++        }
++
++        let mut grace_bytes = 0usize;
++        for grace_key in self.expiry.values() {
++            let opening = self.slots[grace_key]
++                .opening
++                .as_ref()
++                .expect("grace record has an opening");
++            grace_bytes += RECORD_CHARGE + opening.len();
++        }
++        let mut gap = cost - (self.budget.bytes - self.charged);
++        let use_grace = gap.min(grace_bytes);
++        gap -= use_grace;
++
++        let mut victims: Vec<(usize, usize, ScriptPublicKey)> = Vec::new();
++        if gap > 0 {
++            for (lock, slot) in &self.slots {
++                if lock == &key || slot.refs == 0 || slot.refs >= candidate_refs {
++                    continue;
++                }
++                let Some(opening) = slot.opening.as_ref() else {
++                    continue;
++                };
++                victims.push((slot.refs, RECORD_CHARGE + opening.len(), lock.clone()));
++            }
++            victims.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)));
++            let mut cover = 0usize;
++            for victim in &victims {
++                cover += victim.1;
++                if cover >= gap {
++                    break;
++                }
++            }
++            if cover < gap {
++                return Full;
++            }
++        }
++
++        while cost > self.budget.bytes - self.charged && !self.expiry.is_empty() {
++            self.discard_first();
++        }
++        for (_, _, victim) in victims {
++            if cost <= self.budget.bytes - self.charged {
++                break;
++            }
++            self.clear_opening(&victim);
++        }
++        debug_assert!(cost <= self.budget.bytes - self.charged);
++        self.install(&key, bytes, cost);
++        Stored
++    }
++
++    fn install(&mut self, key: &ScriptPublicKey, bytes: &[u8], cost: usize) {
++        self.slots.get_mut(key).expect("live slot").opening = Some(bytes.to_vec().into_boxed_slice());
++        self.charged += cost;
++    }
++
++    fn clear_opening(&mut self, key: &ScriptPublicKey) {
++        let slot = self.slots.get_mut(key).expect("ranked victim");
++        if let Some(data) = slot.opening.take() {
++            self.charged -= RECORD_CHARGE + data.len();
++        }
++    }
+ }
