@@ -2,7 +2,11 @@
 
 > **Experimental. Not advice. Not a pin. Not a rate.** tKAS has no value. Testnet work stays on testnet. The [disclaimer](DISCLAIMER.md) applies to every page.
 
-**Certainty on this page: C** (proposed study plan and review notes, 28 Dec 2026 — not executed yet).
+**Certainty on this page: C** for the plan below. The 29 Dec measurements are **A** and live on [runs/2026-12-29-tn14-pages.md](runs/2026-12-29-tn14-pages.md) and [datasets/2026-12-29-library-shapes.md](datasets/2026-12-29-library-shapes.md).
+
+## Direction, 29 Dec 2026
+
+This study stays on the public TN14 node. It is not a closed-environment run and not an advisory. The node is not restarted, and it is not given a load of new transactions. The 29 Dec pass is the read-only page ladder. Phase 3 below stays unrun.
 
 ## Review notes on the 28 Dec foundations pass (`README.md`)
 
@@ -37,7 +41,9 @@ Using an isolated worker wallet (zero address overlap, Rule 22), broadcast three
 - Feed both the same subsequent spend activity through read-only RPC.
 - Report **older-output recovery** separately from **newly created outputs**, matching upstream's separation rule.
 
-### Phase 3 — Post-pruning recovery & memory-budget stress on closed TN14 devnet
+### Phase 3 — Post-pruning recovery, not started
+
+29 Dec: the operator kept this study on public TN14 and off a closed chain. The closed-devnet profile is not the path for this work. The paragraph below is the earlier proposal. It was not run.
 - Reuse the shortened-pruning QuHash devnet profile (`STP-KAS/tn-master/history-of-runs/2026-12-28-tn14-closed-devnet-ibd-pruning.md`).
 - Lock P2SH covenants *before* a pruning-point move, advance past pruning, IBD a fresh post-pruning newcomer node, and test whether `csi-tn14` on the newcomer recovers live pre-pruning scripts once witness reuse or successor spends occur.
 - Measure cache byte-accounting and process RSS under scaled live P2SH batches (both shared-lock outputs and distinct-script outputs) to test the bounded-memory claim.

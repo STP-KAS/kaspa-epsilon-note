@@ -42,6 +42,12 @@ The resume cursor from that page is a block hash. It is not copied here.
 
 The next useful check is a page, or a known output, that actually contains a P2SH redeem script, with the hash checked against the live lock. That was not this pass.
 
+## 29 December 2026
+
+The same public node, still not restarted, still with nothing submitted. A read-only ladder from `follow 1` through `follow 32`, plus `audit 1` and `audit 2`, ran from 13:09:26 to 13:12:40. Every command exited 0. Every follow page in that window had `p2sh=0` and `openings=0`. The widest command, `follow 32`, took 96.559 s of wall time and returned 532 added blocks, 1,103 transactions, and 1,111 inputs. Page lines and sums: [runs/2026-12-29-tn14-pages.md](runs/2026-12-29-tn14-pages.md). The same text is on the tn-master run log.
+
+An offline cache ladder, not a node and not a rate, is in [datasets/2026-12-29-library-shapes.md](datasets/2026-12-29-library-shapes.md). One shared 147-byte script stayed at 211 charged bytes through 65,536 rows. Distinct scripts grew the charge with the row count. The library integration tests were 27 passed, 0 failed.
+
 ## Prior work in `tn-master` and `kaspa-master-file` (so Grok Build does not start from zero)
 
 - **Attribution:** Kaspa Epsilon and the `L1 + epsilon` framing are upstream work traced in `michaelsutton/kaspa-epsilon/README.md` to Michael Sutton (5 Oct 2026) and Bit Cat (`@maxibitcat`, 7 Oct 2026). The pointers below are strictly our own prior measurements and references so Grok Build does not start from zero.
