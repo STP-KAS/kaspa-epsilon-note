@@ -58,6 +58,10 @@ On each round alone, a ranked index matched the stock index. A 1,024-byte budget
 
 The same public node, still not restarted. From 16:10:11 to 16:10:22 a headers-only selected-path sample started at the sink, then took two more samples 5 seconds apart. Added hashes were 0, then 26, then 31. Removed hashes were 0. Accepted transaction ids were not requested. Mempool was 0 before and after. This was not a `follow`, not an `audit`, and not the six twofold windows. Detail: [runs/2026-12-29-tn14-selected-path.md](runs/2026-12-29-tn14-selected-path.md).
 
+## 29 December 2026, retention
+
+The same public node, still not restarted. At 16:31:01 a read-only dag and header reading, not a `follow` and not the 16:10 selected-path sample. Mempool was 1 on one wait reading, then 0. Virtual DAA was 3,595,874. The pruning-point DAA was 2,181,794, so the gap was 1,414,080. The sink timestamp was 141,443.270 seconds after the pruning-point timestamp. The node's block-count estimate matched that DAA gap and is not a body census. Detail: [runs/2026-12-29-tn14-retention.md](runs/2026-12-29-tn14-retention.md).
+
 ## 29 December 2026, stock audit
 
 The same public node, still not restarted. From 15:51:41 to 15:52:11, stock `audit 1` ran from the pre-lock sink of each twofold round. Every command exited 0. No transaction was submitted. Each page added about 1,290 blocks and mixed other inputs into the counter. P2SH inputs on those pages were 793, 788, 757, 628, 119, and 117. The last page still has 117 P2SH inputs; the 512-output fan spent one. A larger fan was not broadcast, and the worker was not topped up. Detail: [runs/2026-12-29-tn14-stock-audit.md](runs/2026-12-29-tn14-stock-audit.md).
