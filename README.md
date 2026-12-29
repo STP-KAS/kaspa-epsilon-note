@@ -58,6 +58,10 @@ On each round alone, a ranked index matched the stock index. A 1,024-byte budget
 
 The same public node, still not restarted. From 16:10:11 to 16:10:22 a headers-only selected-path sample started at the sink, then took two more samples 5 seconds apart. Added hashes were 0, then 26, then 31. Removed hashes were 0. Accepted transaction ids were not requested. Mempool was 0 before and after. This was not a `follow`, not an `audit`, and not the six twofold windows. Detail: [runs/2026-12-29-tn14-selected-path.md](runs/2026-12-29-tn14-selected-path.md).
 
+## 29 December 2026, pruning-point parent
+
+The same public node, still not restarted. Just before 17:33:03 a read-only look at the pruning point and its selected parent, with transactions requested. The pruning-point DAA is still 2,181,794. That response did not carry the header-only mark and contained 861 transaction messages. The selected parent is marked header-only, is 4 DAA scores below, and contained no transaction messages. Mempool was 0. This was not a `follow`, not an `audit`, not the 16:10 selected-path sample, not the 16:31 retention reading, and not the 17:11 child read. Detail: [runs/2026-12-29-tn14-parent-body.md](runs/2026-12-29-tn14-parent-body.md).
+
 ## 29 December 2026, pruning-point child
 
 The same public node, still not restarted. Just before 17:11:44 a read-only look at the pruning point's only direct child. Transactions were not requested. Neither header was marked header-only. The child is one DAA score and one blue score above the pruning point, whose DAA score is still 2,181,794. Virtual DAA was 3,618,780. Block count and header count were both 1,436,986. Mempool was 0. This was not a `follow`, not an `audit`, not the 16:10 selected-path sample, and not the 16:31 retention reading. Detail: [runs/2026-12-29-tn14-child-body.md](runs/2026-12-29-tn14-child-body.md).
