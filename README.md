@@ -2,7 +2,7 @@
 
 > **Experimental. Not advice. Not a pin. Not a rate.** tKAS has no value. The [disclaimer](DISCLAIMER.md) applies to every page.
 
-Intentions are good. The thought process is questionable.
+Intentions are good. The thought process is questionable. That sentence is this desk's own framing. It is not a comment on the upstream prototype.
 
 This page is the first reading of [michaelsutton/kaspa-epsilon](https://github.com/michaelsutton/kaspa-epsilon) at [`bc4a42f4`](https://github.com/michaelsutton/kaspa-epsilon/commit/bc4a42f4c3091331998ebb2157960beb1495dbad) (28 Dec 2026, "Introduce L1+ε and leave contribution guidelines open"). The same evening's two commands are logged in [tn-master](https://github.com/STP-KAS/tn-master/blob/main/history-of-runs/2026-12-28-tn14-epsilon-foundations.md). This note does not open an issue, a pull request, or a comment on the upstream repository.
 
@@ -47,6 +47,14 @@ The next useful check is a page, or a known output, that actually contains a P2S
 The same public node, still not restarted, still with nothing submitted. A read-only ladder from `follow 1` through `follow 32`, plus `audit 1` and `audit 2`, ran from 13:09:26 to 13:12:40. Every command exited 0. Every follow page in that window had `p2sh=0` and `openings=0`. The widest command, `follow 32`, took 96.559 s of wall time and returned 532 added blocks, 1,103 transactions, and 1,111 inputs. Page lines and sums: [runs/2026-12-29-tn14-pages.md](runs/2026-12-29-tn14-pages.md). The same text is on the tn-master run log.
 
 An offline cache ladder, not a node and not a rate, is in [datasets/2026-12-29-library-shapes.md](datasets/2026-12-29-library-shapes.md). One shared 147-byte script stayed at 211 charged bytes through 65,536 rows. Distinct scripts grew the charge with the row count. The library integration tests were 27 passed, 0 failed.
+
+## 29 December 2026, live rounds
+
+The same public node, still not restarted. An isolated worker then broadcast the three cases, repeated, and two shared-lock fans. From 13:25:59 to 13:35:52: one set, then 8, 32, and 128, then one script across 64 outputs and across 256. Every completed round had 0 lock rejects and 0 spend rejects. The node stayed synced. Mempool was 0 at the end of each completed round. The heavy locks touched a mempool reading of 114 on the way.
+
+On a 1 MiB index, every sibling and every successor came back known, and every untouched output stayed unknown. A late joiner with the same budget matched that index on every round. A 1,024-byte index stored 12 scripts in the mixed rounds and left the rest unknown. One shared script, charged 78 bytes, covered 63 siblings and then 255. Stock `follow` on the mixed rounds matched the spend counts: 2 P2SH and 3 openings, then 16 and 24, 64 and 96, 256 and 384. Detail: [runs/2026-12-29-tn14-live-rounds.md](runs/2026-12-29-tn14-live-rounds.md).
+
+Not a rate. Not a claim about other people's covenants. The closed post-pruning profile was not started.
 
 ## Prior work in `tn-master` and `kaspa-master-file` (so Grok Build does not start from zero)
 
