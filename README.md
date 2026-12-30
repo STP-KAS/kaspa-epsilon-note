@@ -1,3 +1,7 @@
+> **Experimental only. Not a product.**
+>
+> Do not use wallet integrations on this GitHub. STP remains a clown. [DISCLAIMER.md](DISCLAIMER.md)
+
 # Kaspa Epsilon, foundations, 28 December 2026
 
 > **Experimental. Not advice. Not a pin. Not a rate.** tKAS has no value. The [disclaimer](DISCLAIMER.md) applies to every page.
@@ -99,3 +103,12 @@ Not a rate. Not a claim about other people's covenants. The closed post-pruning 
   3. **`STP-KAS/tn-master` — Shortened-pruning closed devnet profile (28 Dec 2026):** `history-of-runs/2026-12-28-tn14-closed-devnet-ibd-pruning.md` verified exact `utxoCommitment` parity on a fresh from-scratch IBD after six covenant-binding spends (`DAA 7,655`, pruning-point blue score `6,480`). Reuse this devnet profile directly for post-pruning recovery tests.
   4. **`STP-KAS/tn-master` — 28 Dec TN14 baselines:** `history-of-runs/2026-12-28-tn14-epsilon-foundations.md` and `history-of-runs/2026-12-28-pr1233-kaspa-master-study-and-tn14-test.md` capture the current `v2.3.0-tn14.1` covenant/opcode environment.
   5. **`STP-KAS/kaspa-master-file` — Sourced consensus, pruning, and P2SH/covenant spec context (Sep–Dec 2026):** Before re-verifying background specs, check `README.md` (the **Consensus papers** row for exact `pruning_depth` / `108,000 s` / `1,080,000`-block constants from KIP-14 and `rusty-kaspa`, plus the **KIPs / KCC / P2SH** rows including `kips#48` P2SH redeem-script mechanics) and `VPROG-TICTACTOE.md`.
+
+---
+
+> **Standard disclaimer.** This GitHub, not the topic above.
+>
+> Intentions are good; thought process is questionable. STP remains delusional. Si vis pacem, para bellum.
+>
+> Intern at https://sixpack.wtf/  
+> X: https://x.com/StppStp · GitHub: https://github.com/STP-KAS
